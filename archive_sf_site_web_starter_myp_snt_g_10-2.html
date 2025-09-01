@@ -1,0 +1,301 @@
+Voici la **version multipages** de ton site. Chaque fichier est séparé et fait partie du même dossier. Tu pourras zipper ce dossier et le déployer facilement (GitHub Pages, Netlify, Vercel, etc.).
+
+---
+
+### 📂 Structure du projet
+```
+archive-sf/
+├── index.html
+├── galerie.html
+├── histoires.html
+├── contribuer.html
+├── apropos.html
+├── assets/
+│   ├── style.css
+│   └── archive.js
+```
+
+---
+
+### index.html (Accueil)
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Archive SF – Accueil</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>Archive urbaine et culturelle de San Francisco</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="histoires.html">Histoires</a>
+      <a href="contribuer.html">Contribuer</a>
+      <a href="apropos.html">À propos</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Bienvenue</h2>
+      <p>Ce site est une archive visuelle et culturelle de San Francisco, créée par les élèves. Vous y trouverez des photos, vidéos, et récits qui explorent la diversité urbaine contemporaine.</p>
+    </section>
+  </main>
+</body>
+</html>
+```
+
+---
+
+### galerie.html (Galerie)
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Archive SF – Galerie</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>Galerie</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="histoires.html">Histoires</a>
+      <a href="contribuer.html">Contribuer</a>
+      <a href="apropos.html">À propos</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Filtrer</h2>
+      <select id="filter-hood"></select>
+      <input id="filter-tag" placeholder="Mot-clé ou tag">
+      <button onclick="applyFilters()">Appliquer</button>
+    </section>
+    <section id="gallery"></section>
+  </main>
+  <script src="assets/archive.js"></script>
+</body>
+</html>
+```
+
+---
+
+### histoires.html (Histoires)
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Archive SF – Histoires</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>Histoires</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="histoires.html">Histoires</a>
+      <a href="contribuer.html">Contribuer</a>
+      <a href="apropos.html">À propos</a>
+    </nav>
+  </header>
+  <main>
+    <section id="stories"></section>
+  </main>
+  <script src="assets/archive.js"></script>
+</body>
+</html>
+```
+
+---
+
+### contribuer.html (Contribuer)
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Archive SF – Contribuer</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>Contribuer</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="histoires.html">Histoires</a>
+      <a href="contribuer.html">Contribuer</a>
+      <a href="apropos.html">À propos</a>
+    </nav>
+  </header>
+  <main>
+    <form id="contribute-form">
+      <input name="title" placeholder="Titre" required>
+      <input name="neighborhood" placeholder="Quartier" required>
+      <input name="tags" placeholder="Tags (séparés par des virgules)">
+      <input type="date" name="date">
+      <select name="mediaType">
+        <option value="image">Image</option>
+        <option value="video">Vidéo</option>
+      </select>
+      <input name="src" placeholder="Lien vers média (URL)">
+      <textarea name="description" placeholder="Description"></textarea>
+      <input name="credit" placeholder="Crédit (auteur)">
+      <input name="license" placeholder="Licence">
+      <button type="submit">Ajouter</button>
+    </form>
+    <button onclick="exportData()">Exporter JSON</button>
+    <input type="file" id="import-file" onchange="importData(event)">
+  </main>
+  <script src="assets/archive.js"></script>
+</body>
+</html>
+```
+
+---
+
+### apropos.html (À propos)
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Archive SF – À propos</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>À propos</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="histoires.html">Histoires</a>
+      <a href="contribuer.html">Contribuer</a>
+      <a href="apropos.html">À propos</a>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h2>Le projet</h2>
+      <p>Ce site est réalisé dans le cadre du programme MYP/SNT (Grade 10). Il a pour but de créer une archive numérique visuelle et culturelle de San Francisco, en mettant en lumière la diversité urbaine contemporaine.</p>
+    </section>
+    <section>
+      <h2>Crédits</h2>
+      <p>Réalisé par les élèves de Grade 10, encadrés par leurs enseignants.</p>
+    </section>
+  </main>
+</body>
+</html>
+```
+
+---
+
+### assets/style.css (Style commun)
+```css
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f5f5;
+  color: #333;
+}
+header {
+  background: #004466;
+  color: white;
+  padding: 1em;
+}
+nav a {
+  color: white;
+  margin: 0 1em;
+  text-decoration: none;
+}
+main { padding: 1em; }
+#gallery img, #gallery video {
+  max-width: 200px;
+  margin: 5px;
+}
+```
+
+---
+
+### assets/archive.js (Fonctions partagées)
+```javascript
+let archive = JSON.parse(localStorage.getItem("archiveSF")) || [];
+
+function saveArchive() {
+  localStorage.setItem("archiveSF", JSON.stringify(archive));
+}
+
+function renderGallery() {
+  const gallery = document.getElementById("gallery");
+  if (!gallery) return;
+  gallery.innerHTML = "";
+  archive.forEach(item => {
+    const el = document.createElement(item.mediaType === "video" ? "video" : "img");
+    el.src = item.src;
+    if (item.mediaType === "video") el.controls = true;
+    gallery.appendChild(el);
+  });
+}
+
+function renderStories() {
+  const container = document.getElementById("stories");
+  if (!container) return;
+  container.innerHTML = "";
+  archive.forEach(item => {
+    if (item.description) {
+      const div = document.createElement("div");
+      div.innerHTML = `<h3>${item.title}</h3><p>${item.description}</p>`;
+      container.appendChild(div);
+    }
+  });
+}
+
+const form = document.getElementById("contribute-form");
+if (form) {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.tags = data.tags ? data.tags.split(",").map(t => t.trim()) : [];
+    archive.push(data);
+    saveArchive();
+    form.reset();
+    alert("Ajouté avec succès !");
+  });
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(archive, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "archiveSF.json";
+  a.click();
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    archive = JSON.parse(e.target.result);
+    saveArchive();
+    renderGallery();
+    renderStories();
+  };
+  reader.readAsText(file);
+}
+
+renderGallery();
+renderStories();
+```
+
+---
+
+Veux-tu que je te prépare aussi un **exemple d’archive.json de démo** (avec 3–4 entrées sur Mission District, Chinatown, etc.) pour que tes élèves aient un point de départ ?
